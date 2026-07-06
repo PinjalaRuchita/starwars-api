@@ -1,8 +1,23 @@
 const Film = require("../models/Film");
+const sendEmail = require("../utils/sendEmail");
 
 const createFilm = async (req, res) => {
   try {
     const film = await Film.create(req.body);
+
+        await sendEmail(
+        process.env.ADMIN_EMAIL,
+        "New Film Added",
+        `
+        <h2>New Film Added</h2>
+
+        <p><b>Title:</b> ${film.title}</p>
+
+        <p><b>Director:</b> ${film.director}</p>
+
+        <p><b>Release Year:</b> ${film.releaseYear}</p>
+        `
+    );
 
     res.status(201).json({
       success: true,
